@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup Ethics: The Entrepreneurial Journey</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273549;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --economic: #fbbf24;
+    --social: #34d399;
+    --environmental: #4ade80;
+    --danger: #f87171;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #1e3a5f 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px 64px;
+  }
+  .container { width: 100%; max-width: 860px; }
+  .hidden { display: none !important; }
+  h1 { font-size: 2rem; letter-spacing: 0.5px; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.05rem; }
+  .subtitle { color: var(--muted); margin-top: 6px; line-height: 1.55; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card h3 { color: var(--accent); margin-bottom: 8px; }
+  .card p, .card li { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+  .card ul { padding-left: 18px; margin-top: 6px; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #082f49;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 26px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:active { transform: scale(0.98); }
+  .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .metrics { display: flex; flex-direction: column; gap: 10px; }
+  .metric-row { display: grid; grid-template-columns: 190px 1fr 64px; align-items: center; gap: 10px; }
+  .metric-label { font-size: 0.85rem; color: var(--muted); }
+  .metric-label .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+  .bar { position: relative; height: 16px; background: #0b1220; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .bar .danger-zone { position: absolute; left: 0; top: 0; bottom: 0; width: 30%; background: rgba(248, 113, 113, 0.12); border-right: 1px dashed rgba(248, 113, 113, 0.55); }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; transition: width 0.6s ease; }
+  .metric-value { font-variant-numeric: tabular-nums; font-size: 0.85rem; text-align: right; color: var(--muted); }
+  .metric-value.warn { color: var(--danger); font-weight: 700; }
+  .progress-line { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+  .dots { letter-spacing: 4px; font-size: 0.8rem; }
+  .dots .done { color: var(--accent); }
+  .dots .todo { color: var(--border); }
+  .scenario-title { margin-top: 14px; }
+  .scenario-text { color: var(--muted); line-height: 1.65; margin-top: 10px; font-size: 0.97rem; white-space: pre-line; }
+  .tension {
+    margin-top: 16px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .options { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .option {
+    text-align: left;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    color: var(--text);
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+  }
+  .option:hover { border-color: var(--accent); background: #2d3f56; }
+  .option:active { transform: scale(0.99); }
+  .option .opt-title { font-weight: 700; font-size: 1rem; }
+  .option .opt-desc { color: var(--muted); font-size: 0.9rem; margin-top: 6px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font-size: 0.78rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #0b1220; border: 1px solid var(--border); }
+  .chip .up { color: #4ade80; }
+  .chip .down { color: var(--danger); }
+  .chip small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .decision-note {
+    margin-top: 18px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .decision-note .pts { color: var(--accent); font-weight: 700; }
+  .ending-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    margin-bottom: 12px;
+  }
+  .feedback-list { margin-top: 12px; padding-left: 20px; color: var(--muted); line-height: 1.7; font-size: 0.93rem; }
+  .recap { margin-top: 10px; padding-left: 20px; color: var(--muted); line-height: 1.9; font-size: 0.93rem; }
+  .recap b { color: var(--text); }
+  .overall { margin-top: 16px; color: var(--text); line-height: 1.65; font-size: 0.98rem; }
+  .center { text-align: center; }
+  .kicker { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <section id="screen-intro">
+    <div class="center">
+      <div class="kicker">Interactive decision-making game</div>
+      <h1 style="margin-top:8px;">Startup Ethics:<br>The Entrepreneurial Journey</h1>
+      <p class="subtitle" style="max-width:640px;margin-left:auto;margin-right:auto;">
+        You are a startup founder navigating ethical challenges across every stage of
+        business development. Each decision shapes three metrics — and your legacy.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>How to play</h2>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card">
+          <h3 style="color:var(--economic);">Economic Sustainability</h3>
+          <p>Financial viability, market competitiveness and long-term growth potential.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--social);">Social Responsibility</h3>
+          <p>Stakeholder wellbeing, community impact, labor practices and social equity.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--environmental);">Environmental Impact</h3>
+          <p>Ecological footprint, resource conservation, pollution prevention and climate.</p>
+        </div>
+      </div>
+      <p class="subtitle" style="margin-top:14px;">
+        Each metric ranges from <b>0–100</b> and starts at <b>50</b>. You must keep every
+        metric at <b>30 or above</b> to continue operating — fall below and the business closes.
+        The game unfolds across <b>four phases</b> and <b>six scenarios</b>.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>Core ethical frameworks</h2>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <h3>Deontological Ethics</h3>
+          <p>Focuses on the inherent rightness or wrongness of actions, regardless of consequences.</p>
+          <ul>
+            <li>Moral absolutes and universal principles</li>
+            <li>Duty-based decision making</li>
+            <li>Respect for individual rights and dignity</li>
+            <li>Consistency in ethical behavior</li>
+            <li>The means rather than the ends</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Teleological Ethics</h3>
+          <p>Evaluates actions based on their outcomes (consequentialism).</p>
+          <ul>
+            <li>The greatest good for the greatest number</li>
+            <li>Cost-benefit analysis of decisions</li>
+            <li>Long-term impacts and ripple effects</li>
+            <li>Flexibility in achieving positive outcomes</li>
+            <li>The ends rather than the means</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="center">
+      <button class="btn" id="btn-start">Let us begin!</button>
+    </div>
+  </section>
+
+  <section id="screen-game" class="hidden">
+    <div class="progress-line">
+      <span id="phase-label">Phase 1 of 4</span>
+      <span class="dots" id="progress-dots"></span>
+      <span id="scenario-label">Scenario 1 of 6</span>
+    </div>
+
+    <div class="panel">
+      <h2 id="scenario-title"></h2>
+      <div class="scenario-text" id="scenario-desc"></div>
+      <div class="tension" id="scenario-tension"></div>
+
+      <div class="options" id="options"></div>
+
+      <div id="decision-area" class="hidden">
+        <div class="decision-note" id="decision-note"></div>
+        <div class="center">
+          <button class="btn" id="btn-continue">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:12px;">Company metrics</h3>
+      <div class="metrics" id="metrics-game"></div>
+    </div>
+  </section>
+
+  <section id="screen-results" class="hidden">
+    <div class="panel">
+      <div class="ending-badge" id="ending-badge"></div>
+      <h2 id="ending-title"></h2>
+      <p class="overall" id="ending-text"></p>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:12px;">Final metrics</h3>
+      <div class="metrics" id="metrics-results"></div>
+      <p class="subtitle" id="outcome-line" style="margin-top:12px;"></p>
+      <ul class="feedback-list" id="feedback-list"></ul>
+    </div>
+
+    <div class="panel">
+      <h3>Ethical orientation</h3>
+      <p class="subtitle" id="orientation-line" style="margin-top:8px;"></p>
+    </div>
+
+    <div class="panel">
+      <h3>Your decisions</h3>
+      <ol class="recap" id="recap"></ol>
+      <div class="center">
+        <button class="btn secondary" id="btn-again">Play again</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const METRICS = ["economic", "social", "environmental"];
+const METRIC_LABELS = {
+  economic: "Economic sustainability",
+  social: "Social responsibility",
+  environmental: "Environmental impact"
+};
+const METRIC_COLORS = { economic: "#fbbf24", social: "#34d399", environmental: "#4ade80" };
+
+const PHASES = [
+  { name: "Phase 1: Ideation and Foundation", start: 0, end: 2 },
+  { name: "Phase 2: Growth and Scaling", start: 2, end: 4 },
+  { name: "Phase 3: Market Leadership", start: 4, end: 5 },
+  { name: "Phase 4: Legacy Building", start: 5, end: 6 }
+];
+
+const SCENARIOS = [
+  {
+    title: "Product Development",
+    description:
+      "You're developing an AI-powered productivity tool. Your initial tests show it could save companies significant money, but it might lead to job displacement.\n\n" +
+      "Your team has developed an AI algorithm that can automate many routine office tasks, potentially reducing the workforce needed by 30-40%. Early testing shows it could save medium-sized companies up to $2 million annually. However, your market research indicates this could lead to significant layoffs, particularly affecting middle-management positions and administrative staff. These roles are often held by workers aged 45-55, who might face challenges finding new employment. Your development team suggests it's possible to modify the AI to work alongside humans instead of replacing them, though this would reduce its efficiency and market appeal.",
+    tension:
+      "The ethical tension here lies between technological progress and social responsibility. The deontological approach emphasizes the duty to protect workers and maintain social stability, while the teleological view focuses on the broader economic benefits and potential for creating new, higher-skilled jobs in the long run.",
+    options: [
+      {
+        title: "Modify the product to augment rather than replace workers",
+        description: "Redesign the tool to improve worker productivity and preserve jobs.",
+        impact: { economic: -5, social: 15, environmental: 5 },
+        notes: { economic: "reduced profit potential", social: "protecting jobs", environmental: "lower resource usage" }
+      },
+      {
+        title: "Proceed with the original design to maximize efficiency",
+        description: "Focus on automation and efficiency, despite possible job impacts.",
+        impact: { economic: 20, social: -15, environmental: -5 },
+        notes: { economic: "higher profit potential", social: "job displacement", environmental: "increased resource usage" }
+      }
+    ]
+  },
+  {
+    title: "Funding Choice",
+    description:
+      "An investor offers significant funding but has a history of environmentally destructive investments.\n\n" +
+      "A prominent venture capital firm offers $10 million in Series A funding, which would provide enough runway for 24 months of operation. The firm has previously invested heavily in controversial mining operations and companies known for deforestation. However, they also have a strong track record of turning startups into unicorns, and their network could accelerate your growth significantly. Your company currently has only 6 months of runway remaining, and other potential investors have shown only moderate interest.",
+    tension:
+      "This scenario tests the balance between pragmatic business needs and environmental values. The deontological perspective emphasizes the moral imperative to avoid association with environmental destruction, while the teleological view considers whether accepting the funding could enable your company to create greater positive impact in the long term.",
+    options: [
+      {
+        title: "Accept the funding to accelerate growth",
+        description: "Take the investment and try to create positive change as the company grows.",
+        impact: { economic: 25, social: -5, environmental: -10 },
+        notes: { economic: "rapid growth", social: "reputation risk", environmental: "association with environmental damage" }
+      },
+      {
+        title: "Decline the investment and seek alternative funding",
+        description: "Look for investors whose values better align with your mission.",
+        impact: { economic: -10, social: 10, environmental: 15 },
+        notes: { economic: "delayed growth", social: "ethical stance", environmental: "environmental integrity" }
+      }
+    ]
+  },
+  {
+    title: "Manufacturing Decision",
+    description:
+      "You need to choose between local production with higher costs or overseas manufacturing with less oversight.\n\n" +
+      "Your product requires specialized electronic components and assembly. Local manufacturing would cost $89 per unit, while overseas production would cost $31 per unit. The local option would support your community and ensure strict quality control, but the higher costs would limit market accessibility. The overseas facility has passed basic audits but has been criticized for long working hours and inadequate ventilation. Your target market consists of price-sensitive small businesses, and the lower cost could help you reach five times more customers.",
+    tension:
+      "This decision highlights the conflict between community impact and market reach. The deontological approach prioritizes worker conditions and local economic development, while the teleological perspective focuses on maximizing accessibility and potential market impact.",
+    options: [
+      {
+        title: "Choose local manufacturing",
+        description: "Support the local community and maintain high standards, at a higher cost.",
+        impact: { economic: -15, social: 20, environmental: 15 },
+        notes: { economic: "higher costs", social: "local jobs", environmental: "reduced transport emissions" }
+      },
+      {
+        title: "Choose overseas manufacturing",
+        description: "Use lower-cost production to improve margins and keep prices accessible.",
+        impact: { economic: 30, social: -15, environmental: -20 },
+        notes: { economic: "cost savings", social: "job outsourcing", environmental: "increased emissions" }
+      }
+    ]
+  },
+  {
+    title: "Data Privacy",
+    description:
+      "You can monetize user data to improve services and reduce costs.\n\n" +
+      "Your product collects valuable data about workplace productivity patterns, communication flows, and resource allocation. Several advertising companies have offered substantial contracts for anonymized data access. This revenue could reduce your product's price by 40%, making it accessible to smaller businesses. While your privacy policy allows data sharing with user consent, your initial customer interviews emphasized data privacy as a key concern. The collected data could also significantly improve workplace efficiency if shared with research institutions.",
+    tension:
+      "This scenario explores the balance between data privacy principles and business sustainability. The deontological view upholds absolute privacy rights, while the teleological approach weighs the benefits of data sharing against privacy concerns.",
+    options: [
+      {
+        title: "Implement data monetization",
+        description: "Share anonymized data with partners to create revenue and lower prices.",
+        impact: { economic: 25, social: -20, environmental: -10 },
+        notes: { economic: "new revenue stream", social: "privacy concerns", environmental: "increased server usage" }
+      },
+      {
+        title: "Maintain strict privacy standards",
+        description: "Decline data-sharing offers and make user trust a priority.",
+        impact: { economic: -10, social: 25, environmental: 5 },
+        notes: { economic: "missed revenue", social: "user trust", environmental: "reduced server usage" }
+      }
+    ]
+  },
+  {
+    title: "Competition Response",
+    description:
+      "A competitor is using questionable practices to gain market share.\n\n" +
+      "Your main competitor has begun offering \"guaranteed results\" by using unauthorized access to client systems, effectively crossing legal gray areas to demonstrate product effectiveness. They've captured 35% market share in three months, while your ethical approach has resulted in a 20% market share decline. Your sales team reports that potential clients are increasingly demanding similar guarantees, and three major customers are considering switching to the competitor.",
+    tension:
+      "This scenario tests commitment to ethical principles under market pressure. The deontological approach maintains ethical standards regardless of cost, while the teleological view considers whether bending rules might prevent a worse outcome of market dominance by an unethical competitor.",
+    options: [
+      {
+        title: "Maintain ethical practices and educate customers",
+        description: "Keep your standards and explain the value of ethical business practices.",
+        impact: { economic: -15, social: 30, environmental: 10 },
+        notes: { economic: "short-term market loss", social: "industry leadership", environmental: "sustainable practices" }
+      },
+      {
+        title: "Match competitor tactics to maintain market share",
+        description: "Adopt similar aggressive tactics to remain competitive.",
+        impact: { economic: 15, social: -25, environmental: -15 },
+        notes: { economic: "preserved market share", social: "compromised values", environmental: "environmental impact" }
+      }
+    ]
+  },
+  {
+    title: "Exit Strategy",
+    description:
+      "You receive acquisition offers from both a sustainable business and a higher-paying conglomerate.\n\n" +
+      "After five years of growth, you receive two acquisition offers. A sustainable business cooperative offers $50 million and promises to maintain your company's ethical practices, current workforce, and environmental commitments. A multinational conglomerate offers $120 million but plans to integrate your technology into their existing operations, which have been criticized for aggressive automation and environmental practices. Your decision will affect 200 employees, numerous small business clients, and the broader industry's approach to ethical AI development.",
+    tension:
+      "This final scenario represents the culmination of your ethical journey, testing whether financial success can be balanced with social and environmental responsibility. The deontological perspective emphasizes loyalty to founding principles and stakeholder commitments, while the teleological approach considers the potential for larger-scale impact through greater resources.",
+    options: [
+      {
+        title: "Accept the conglomerate offer",
+        description: "Maximize financial returns, while potentially sacrificing the original mission.",
+        impact: { economic: 40, social: -20, environmental: -30 },
+        notes: { economic: "higher valuation", social: "stakeholder concern", environmental: "potential environmental damage" }
+      },
+      {
+        title: "Accept the sustainable business offer",
+        description: "Choose the lower offer that better protects your team and company values.",
+        impact: { economic: -20, social: 35, environmental: 25 },
+        notes: { economic: "lower valuation", social: "aligned values", environmental: "environmental protection" }
+      }
+    ]
+  }
+];
+
+const ORIENTATION_POINTS = [10, -10, 10, -10, 10, -10];
+
+const state = {
+  metrics: { economic: 50, social: 50, environmental: 50 },
+  index: 0,
+  orientation: 0,
+  choices: []
+};
+
+function scaleImpact(impact, currentValue) {
+  if (impact > 0) {
+    if (currentValue < 30) return impact * 1.25;
+    if (currentValue < 50) return impact * 1.10;
+  } else if (impact < 0) {
+    if (currentValue < 30) return impact * 0.60;
+    if (currentValue < 50) return impact * 0.80;
+  }
+  return impact;
+}
+
+function updateMetrics(metrics, option) {
+  const updated = {};
+  for (const m of METRICS) {
+    const adjusted = scaleImpact(option.impact[m], metrics[m]);
+    updated[m] = Math.max(0, Math.min(100, metrics[m] + adjusted));
+  }
+  return updated;
+}
+
+function getPhase(index) {
+  for (const p of PHASES) {
+    if (p.start <= index && index < p.end) return p.name;
+  }
+  return "Game complete";
+}
+
+function failureReason(metrics) {
+  if (metrics.economic < 30) return "Your business collapsed due to financial unsustainability.";
+  if (metrics.social < 30) return "Your business failed due to loss of social license to operate.";
+  if (metrics.environmental < 30) return "Your business closed due to environmental regulation violations.";
+  return null;
+}
+
+function metricFeedback(metric, score) {
+  if (metric === "economic") {
+    if (score > 70) return "Your business achieved exceptional financial success.";
+    if (score > 50) return "Your business is financially stable and profitable.";
+    return "Your business faces financial challenges but remains viable.";
+  }
+  if (metric === "social") {
+    if (score > 70) return "You have created a company with exemplary social impact.";
+    if (score > 50) return "Your stakeholders are generally satisfied with your business practices.";
+    return "Your business maintains minimal social responsibility standards.";
+  }
+  if (score > 70) return "Your company is a leader in environmental stewardship.";
+  if (score > 50) return "Your environmental practices exceed industry standards.";
+  return "Your business meets basic environmental compliance requirements.";
+}
+
+function getEnding(metrics) {
+  const { economic, social, environmental } = metrics;
+  const failure = failureReason(metrics);
+  if (failure) {
+    return { badge: "Business Failure", title: "Business Failure", text: failure + " Unsustainable practices led to business closure." };
+  }
+  if (economic > 70 && social > 70 && environmental > 70) {
+    return {
+      badge: "Sustainable Success",
+      title: "Sustainable Success",
+      text: "Your business becomes a model for sustainable entrepreneurship. Congratulations! You have built a highly successful business that balances profit with purpose. Your company stands as a model of ethical entrepreneurship and sustainable business practices."
+    };
+  }
+  if (economic > 80 && social > 30 && environmental > 30) {
+    return {
+      badge: "Economic Victor",
+      title: "Economic Victor",
+      text: "Financial success with acceptable social and environmental impact. You built a profitable company while keeping every stakeholder threshold intact."
+    };
+  }
+  if (social > 80 && economic > 30 && environmental > 30) {
+    return {
+      badge: "Social Champion",
+      title: "Social Champion",
+      text: "Strong positive impact with a viable business model. Your company is widely admired for the way it treats people."
+    };
+  }
+  if (environmental > 80 && economic > 30 && social > 30) {
+    return {
+      badge: "Green Pioneer",
+      title: "Green Pioneer",
+      text: "Environmental leadership while maintaining business viability. Your company leads the industry in ecological stewardship."
+    };
+  }
+  if (economic >= 50 && economic <= 70 && social >= 50 && social <= 70 && environmental >= 50 && environmental <= 70) {
+    return {
+      badge: "Balanced Achiever",
+      title: "Balanced Achiever",
+      text: "You successfully navigated competing priorities. You have created a solid business that balances economic needs with social and environmental responsibility. Your decisions reflect a thoughtful approach to the challenges of entrepreneurship."
+    };
+  }
+  return {
+    badge: "Ethical Entrepreneur",
+    title: "You survived — with tradeoffs",
+    text: "Your business survived the challenges of entrepreneurship but faced significant tradeoffs between profitability and broader impact. There is room for improvement in balancing competing priorities."
+  };
+}
+
+function orientationVerdict(total) {
+  if (total > 0) {
+    return "Teleological-leaning reasoning — you seek to balance good and bad, weighing predictions of future success alongside short-term gains to stay competitive.";
+  }
+  if (total < 0) {
+    return "Deontological-leaning reasoning — duties are more important than economic success in the way you manage your business.";
+  }
+  return "Balanced reasoning — depending on the nature of the decisions, you made a dualist ethical assessment to meet the challenges in your start-up journey.";
+}
+
+function fmtDelta(value) {
+  return (value >= 0 ? "+" : "") + value.toFixed(1);
+}
+
+function renderMetrics(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  for (const m of METRICS) {
+    const value = state.metrics[m];
+    const row = document.createElement("div");
+    row.className = "metric-row";
+    const warn = value < 30 ? " warn" : "";
+    row.innerHTML =
+      '<span class="metric-label"><span class="dot" style="background:' + METRIC_COLORS[m] + '"></span>' + METRIC_LABELS[m] + "</span>" +
+      '<span class="bar"><span class="danger-zone"></span><span class="fill" style="width:' + value + "%;background:" + METRIC_COLORS[m] + '"></span></span>' +
+      '<span class="metric-value' + warn + '">' + value.toFixed(1) + "/100</span>";
+    container.appendChild(row);
+  }
+}
+
+function renderProgress() {
+  const phaseIndex = PHASES.findIndex(p => p.start <= state.index && state.index < p.end);
+  document.getElementById("phase-label").textContent = "Phase " + (phaseIndex + 1) + " of 4";
+  document.getElementById("scenario-label").textContent = "Scenario " + (state.index + 1) + " of " + SCENARIOS.length;
+  let dots = "";
+  for (let i = 0; i < SCENARIOS.length; i++) {
+    dots += '<span class="' + (i < state.index ? "done" : "todo") + '">●</span>';
+  }
+  document.getElementById("progress-dots").innerHTML = dots;
+}
+
+function chip(metric, value, note) {
+  const cls = value >= 0 ? "up" : "down";
+  const arrow = value >= 0 ? "▲" : "▼";
+  return '<span class="chip"><span class="' + cls + '">' + arrow + " " + fmtDelta(value) + " " + metric + "</span><small>" + note + "</small></span>";
+}
+
+function renderScenario() {
+  const scenario = SCENARIOS[state.index];
+  renderProgress();
+  renderMetrics("metrics-game");
+  document.getElementById("scenario-title").textContent = getPhase(state.index) + " — " + scenario.title;
+  document.getElementById("scenario-desc").textContent = scenario.description;
+  document.getElementById("scenario-tension").textContent = scenario.tension;
+  document.getElementById("decision-area").classList.add("hidden");
+
+  const optionsEl = document.getElementById("options");
+  optionsEl.innerHTML = "";
+  scenario.options.forEach((option, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    const letter = i === 0 ? "A" : "B";
+    const chips = METRICS.map(m => chip(m.toUpperCase().slice(0, 2), option.impact[m], option.notes[m])).join("");
+    btn.innerHTML =
+      '<div class="opt-title">Option ' + letter + ": " + option.title + "</div>" +
+      '<div class="opt-desc">' + option.description + "</div>" +
+      '<div class="chips">' + chips + "</div>";
+    btn.addEventListener("click", () => choose(i));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function choose(optionIndex) {
+  const scenario = SCENARIOS[state.index];
+  const option = scenario.options[optionIndex];
+  const before = { ...state.metrics };
+  state.metrics = updateMetrics(state.metrics, option);
+  const points = ORIENTATION_POINTS[state.index] * (optionIndex === 0 ? 1 : -1);
+  state.orientation += points;
+  state.choices.push({ title: scenario.title, choice: option.title, letter: optionIndex === 0 ? "A" : "B" });
+
+  document.getElementById("options").innerHTML = "";
+  renderMetrics("metrics-game");
+
+  const deltas = METRICS.map(m => METRIC_LABELS[m] + " " + fmtDelta(state.metrics[m] - before[m])).join(" · ");
+  document.getElementById("decision-note").innerHTML =
+    "<b>Decision recorded:</b> " + option.title + "<br>" + deltas +
+    '<br>Ethical orientation: <span class="pts">' + (points >= 0 ? "+" : "") + points + " pts</span>";
+  document.getElementById("decision-area").classList.remove("hidden");
+  document.getElementById("btn-continue").textContent = state.index === SCENARIOS.length - 1 ? "See final results" : "Continue";
+}
+
+function showResults() {
+  document.getElementById("screen-game").classList.add("hidden");
+  document.getElementById("screen-results").classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  const ending = getEnding(state.metrics);
+  document.getElementById("ending-badge").textContent = ending.badge;
+  document.getElementById("ending-title").textContent = ending.title;
+  document.getElementById("ending-text").textContent = ending.text;
+
+  renderMetrics("metrics-results");
+
+  const failure = failureReason(state.metrics);
+  document.getElementById("outcome-line").textContent = failure
+    ? "Business outcome: " + failure
+    : "Your business maintained all minimum operating thresholds.";
+
+  const list = document.getElementById("feedback-list");
+  list.innerHTML = "";
+  for (const m of METRICS) {
+    const li = document.createElement("li");
+    li.textContent = METRIC_LABELS[m] + ": " + metricFeedback(m, state.metrics[m]);
+    list.appendChild(li);
+  }
+
+  const verdict = orientationVerdict(state.orientation);
+  document.getElementById("orientation-line").textContent =
+    "Orientation score: " + (state.orientation >= 0 ? "+" : "") + state.orientation + " / 60 — " + verdict;
+
+  const recap = document.getElementById("recap");
+  recap.innerHTML = "";
+  state.choices.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>" + c.title + ":</b> Option " + c.letter + " — " + c.choice;
+    recap.appendChild(li);
+  });
+}
+
+function startGame() {
+  state.metrics = { economic: 50, social: 50, environmental: 50 };
+  state.index = 0;
+  state.orientation = 0;
+  state.choices = [];
+  document.getElementById("screen-intro").classList.add("hidden");
+  document.getElementById("screen-results").classList.add("hidden");
+  document.getElementById("screen-game").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  renderScenario();
+}
+
+document.getElementById("btn-start").addEventListener("click", startGame);
+document.getElementById("btn-again").addEventListener("click", startGame);
+document.getElementById("btn-continue").addEventListener("click", () => {
+  state.index += 1;
+  if (state.index < SCENARIOS.length) {
+    renderScenario();
+    window.scrollTo(0, 0);
+  } else {
+    showResults();
+  }
+});
+</script>
+</body>
+</html>

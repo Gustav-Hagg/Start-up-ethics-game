@@ -1,3 +1,5 @@
+Playable build in this repository: [index.html](index.html) — download the file (Raw button) and open it in a browser, no server needed.
+
 [startup-ethics-game-playable-app (2).html](https://github.com/user-attachments/files/32006203/startup-ethics-game-playable-app.2.html)
 <!doctype html>
 <html lang="en">
